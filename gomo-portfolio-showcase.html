@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111311" />
+  <meta name="description" content="A portfolio of polished, responsive website concepts for local businesses." />
+  <title>GOMO — Web Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #151815;
+      --muted: #6f756e;
+      --paper: #f4f3ed;
+      --white: #fffefa;
+      --line: rgba(21, 24, 21, .13);
+      --accent: #c8f169;
+      --accent-dark: #76952f;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(20, 26, 18, .12);
+      --font: 'DM Sans', sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* Main portfolio navigation */
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(244,243,237,.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--ink); background: var(--accent); font-size: 16px; font-weight: 800; letter-spacing: -.06em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #52594f; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta, .button-dark, .button-light { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 13px 19px; border: 1px solid transparent; font-size: 12px; font-weight: 700; transition: transform .2s ease, background .2s ease; cursor: pointer; }
+    .nav-cta, .button-dark { color: #f8f8f2; background: var(--ink); }
+    .nav-cta:hover, .button-dark:hover { background: #323a30; transform: translateY(-2px); }
+    .button-light { color: var(--ink); background: transparent; border-color: var(--line); }
+    .button-light:hover { background: rgba(255,255,255,.7); transform: translateY(-2px); }
+    .arrow { font-size: 16px; line-height: 0; }
+
+    /* Intro */
+    .hero { padding: 86px 0 65px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 62px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #66705f; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: #96a17f; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 650px; margin: 22px 0 20px; font-size: clamp(44px, 6vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 600; }
+    .hero h1 span { font-family: var(--serif); font-weight: 500; font-style: italic; letter-spacing: -.055em; }
+    .hero-copy { max-width: 520px; color: #697067; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-note { margin-top: 28px; display: flex; align-items: center; gap: 12px; color: #7a8078; font-size: 11px; }
+    .note-dots { display: flex; }
+    .note-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #96b65d; border: 2px solid var(--paper); margin-left: -2px; }
+    .note-dots i:nth-child(2) { background: #c7a27a; }
+    .note-dots i:nth-child(3) { background: #6d8172; }
+    .hero-visual { position: relative; min-height: 440px; border-radius: 30px; background: #dce2d0; overflow: hidden; padding: 20px; }
+    .visual-glow { position: absolute; width: 360px; height: 360px; right: -80px; top: -105px; border-radius: 50%; background: rgba(255,255,255,.4); filter: blur(2px); }
+    .browser-card { position: relative; z-index: 1; height: 355px; overflow: hidden; border-radius: 15px; background: #fffefa; box-shadow: 0 25px 65px rgba(29,42,21,.2); transform: rotate(-2.5deg); }
+    .browser-top { height: 30px; display: flex; align-items: center; padding: 0 12px; gap: 5px; border-bottom: 1px solid #ecece5; }
+    .browser-top i { width: 6px; height: 6px; background: #d7d9d2; border-radius: 50%; }
+    .browser-address { margin: 0 auto; width: 42%; height: 10px; border-radius: 20px; background: #f0f1ec; }
+    .browser-body { display: grid; grid-template-columns: 1fr 1.05fr; height: calc(100% - 30px); padding: 22px; gap: 16px; }
+    .browser-copy { display: flex; flex-direction: column; justify-content: center; }
+    .tiny-label { color: #9a9d91; font-size: 7px; letter-spacing: .2em; font-weight: 800; }
+    .browser-copy strong { margin: 13px 0; font-family: var(--serif); font-size: 29px; line-height: 1.02; font-weight: 500; letter-spacing: -.04em; }
+    .browser-copy span { width: 85%; height: 5px; margin: 3px 0; background: #e8e9e2; border-radius: 10px; }
+    .browser-copy span:last-of-type { width: 60%; }
+    .browser-pill { width: 66px; height: 20px; margin-top: 15px; background: #c8f169; border-radius: 20px; }
+    .browser-photo { overflow: hidden; border-radius: 8px; background: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85') center 30%/cover; }
+    .float-chip { position: absolute; z-index: 2; bottom: 28px; left: 0; padding: 15px 17px; border: 1px solid rgba(255,255,255,.8); border-radius: 14px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); box-shadow: 0 14px 38px rgba(30,40,23,.13); }
+    .float-chip strong { display: block; font-size: 12px; }
+    .float-chip small { display: block; margin-top: 4px; color: #767e70; font-size: 9px; }
+    .float-number { position: absolute; right: 4px; bottom: 14px; color: rgba(20,30,19,.13); font-size: 75px; line-height: 1; font-weight: 800; letter-spacing: -.08em; }
+
+    .proof-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; justify-content: space-between; gap: 18px; color: #777e72; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .proof-strip span { display: inline-flex; align-items: center; gap: 9px; }
+    .proof-strip b { color: #333b30; font-size: 15px; letter-spacing: -.04em; }
+
+    /* Portfolio */
+    .work-section { padding: 100px 0 88px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 30px; }
+    .section-title { max-width: 650px; }
+    .section-title h2 { margin: 15px 0 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.02; letter-spacing: -.06em; font-weight: 600; }
+    .section-title h2 span { font-family: var(--serif); font-style: italic; font-weight: 500; }
+    .section-top p { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 29px 0 24px; }
+    .filter-btn { border: 1px solid var(--line); background: transparent; color: #6c7369; border-radius: 99px; padding: 9px 14px; cursor: pointer; font-size: 10px; font-weight: 700; transition: .2s; }
+    .filter-btn:hover, .filter-btn.active { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .project-card { min-width: 0; border: 1px solid rgba(21,24,21,.1); border-radius: 19px; padding: 9px; background: rgba(255,255,255,.44); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(30,35,23,.09); border-color: rgba(21,24,21,.2); }
+    .project-card[hidden] { display: none; }
+    .project-art { position: relative; height: 225px; overflow: hidden; border-radius: 13px; background: #dfe2d7; isolation: isolate; }
+    .project-art::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--project-image); background-position: center; background-size: cover; transition: transform .55s ease; }
+    .project-card:hover .project-art::before { transform: scale(1.06); }
+    .project-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,14,9,.04), rgba(9,14,9,.58)); }
+    .art-label { position: absolute; top: 13px; left: 13px; padding: 7px 9px; border-radius: 30px; color: #fff; background: rgba(13,18,13,.35); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(10px); font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .art-wordmark { position: absolute; left: 18px; bottom: 18px; z-index: 1; color: #fff; font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.04em; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+    .art-stamp { position: absolute; right: 14px; bottom: 14px; z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.65); color: #fff; font-size: 8px; text-align: center; line-height: 1.2; letter-spacing: .08em; }
+    .project-info { padding: 15px 9px 9px; }
+    .project-meta { display: flex; justify-content: space-between; gap: 10px; color: #8a9085; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .project-info h3 { margin: 9px 0 6px; font-size: 18px; letter-spacing: -.04em; }
+    .project-info p { min-height: 38px; margin: 0; color: #73796f; font-size: 11px; line-height: 1.65; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .style-count { color: #757c71; font-size: 9px; font-weight: 700; }
+    .view-link { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 10px; font-weight: 800; }
+    .view-link span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--accent); font-size: 14px; transition: transform .2s; }
+    .view-link:hover span { transform: translateX(3px); }
+
+    /* Supporting sections */
+    .approach { background: #e8e9df; padding: 77px 0 82px; }
+    .approach-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .approach h2 { margin: 15px 0 14px; max-width: 390px; font-size: clamp(34px, 4vw, 48px); line-height: 1.02; letter-spacing: -.06em; }
+    .approach h2 span { font-family: var(--serif); font-style: italic; font-weight: 500; }
+    .approach-intro { max-width: 340px; color: #697064; font-size: 12px; line-height: 1.8; }
+    .service-list { border-top: 1px solid rgba(21,24,21,.18); }
+    .service-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 17px; padding: 19px 0; border-bottom: 1px solid rgba(21,24,21,.18); }
+    .service-num { color: #8b9384; font-size: 10px; font-weight: 800; }
+    .service-row strong { display: block; font-size: 14px; letter-spacing: -.02em; }
+    .service-row small { display: block; margin-top: 4px; color: #6d7569; font-size: 10px; }
+    .service-arrow { color: #89927e; font-size: 18px; }
+    .process-section { padding: 88px 0; }
+    .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 33px; }
+    .process-card { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: rgba(255,255,255,.38); }
+    .process-card .num { display: inline-grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--accent); font-size: 10px; font-weight: 800; }
+    .process-card h3 { margin: 20px 0 8px; font-size: 16px; letter-spacing: -.035em; }
+    .process-card p { margin: 0; color: #73796f; font-size: 11px; line-height: 1.75; }
+    .contact-band { padding: 50px 0; background: #151815; color: #f5f5ef; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .contact-band .eyebrow { color: #a1ad91; }
+    .contact-band h2 { max-width: 640px; margin: 12px 0 0; font-size: clamp(30px, 4vw, 45px); line-height: 1.04; letter-spacing: -.06em; }
+    .contact-band h2 span { color: var(--accent); font-family: var(--serif); font-style: italic; font-weight: 500; }
+    .contact-band .button-light { color: #fff; border-color: rgba(255,255,255,.3); white-space: nowrap; }
+    .contact-band .button-light:hover { background: rgba(255,255,255,.1); }
+    footer { padding: 21px 0; color: #879084; background: #151815; border-top: 1px solid rgba(255,255,255,.12); font-size: 9px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    /* Preview modal */
+    .preview-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(9,12,9,.76); backdrop-filter: blur(12px); }
+    .preview-modal.open { display: flex; }
+    .preview-shell { width: min(1240px, 100%); height: min(900px, calc(100vh - 40px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #f5f5f1; box-shadow: 0 30px 100px rgba(0,0,0,.35); }
+    .preview-toolbar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 17px; border-bottom: 1px solid #e0e2db; background: #fffefa; }
+    .preview-title { min-width: 155px; }
+    .preview-title strong { display: block; font-size: 12px; }
+    .preview-title small { display: block; margin-top: 4px; color: #838a7e; font-size: 9px; }
+    .preview-controls { display: flex; align-items: center; gap: 6px; }
+    .style-toggle { border: 1px solid #e0e3da; border-radius: 999px; padding: 9px 13px; color: #687063; background: transparent; cursor: pointer; font-size: 9px; font-weight: 800; transition: .2s; }
+    .style-toggle.active { color: #171c15; border-color: #c8f169; background: #c8f169; }
+    .close-preview { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border: 0; border-radius: 50%; color: #20251e; background: #eef0e9; cursor: pointer; font-size: 20px; }
+    .close-preview:hover { background: #dfe4d5; }
+    .preview-content { flex: 1; overflow: auto; background: #fff; overscroll-behavior: contain; }
+    .preview-hint { padding: 8px 14px; color: #777e72; background: #f2f3ed; border-bottom: 1px solid #e3e5de; font-size: 9px; text-align: center; }
+
+    /* Demo website shared building blocks */
+    .demo-page { --d-bg: #fff; --d-ink: #171a16; --d-muted: #6f756d; --d-accent: #b9d989; --d-soft: #f2f2eb; --d-dark: #172019; color: var(--d-ink); background: var(--d-bg); font-family: var(--font); min-height: 100%; }
+    .demo-page * { box-sizing: border-box; }
+    .demo-page .site-nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 0 clamp(20px, 5vw, 65px); border-bottom: 1px solid rgba(20,25,20,.1); background: var(--d-bg); }
+    .demo-page .site-logo { font-size: 15px; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+    .demo-page .site-nav-links { display: flex; align-items: center; gap: clamp(12px, 2vw, 27px); color: var(--d-muted); font-size: 10px; font-weight: 700; }
+    .demo-page .site-nav-links a:hover { color: var(--d-ink); }
+    .demo-page .site-cta { border: 0; border-radius: 2px; padding: 12px 17px; color: #fff; background: var(--d-ink); cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .demo-page .site-section { padding: clamp(40px, 6vw, 76px) clamp(20px, 6vw, 80px); }
+    .demo-page .site-kicker { display: block; margin-bottom: 14px; color: var(--d-muted); font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .demo-page .site-heading { margin: 0; font-size: clamp(30px, 4.6vw, 58px); line-height: 1.03; letter-spacing: -.06em; font-weight: 600; }
+    .demo-page .site-copy { color: var(--d-muted); font-size: 12px; line-height: 1.8; }
+    .demo-page .site-button { display: inline-flex; align-items: center; gap: 16px; margin-top: 18px; padding: 13px 17px; border: 1px solid var(--d-ink); color: var(--d-ink); background: transparent; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .demo-page .site-button.filled { color: #fff; background: var(--d-ink); }
+    .demo-page .site-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .demo-page .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding: 25px clamp(20px, 6vw, 80px); color: rgba(255,255,255,.65); background: var(--d-dark); font-size: 9px; letter-spacing: .08em; }
+    .demo-page .mini-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+    .demo-page .mini-card { overflow: hidden; background: var(--d-soft); }
+    .demo-page .mini-card img { display: block; width: 100%; height: 140px; object-fit: cover; }
+    .demo-page .mini-card div { padding: 14px; }
+    .demo-page .mini-card strong { display: block; font-size: 11px; }
+    .demo-page .mini-card small { display: block; margin-top: 5px; color: var(--d-muted); font-size: 9px; }
+
+    /* Fashion demo */
+    .demo-page[data-kind="fashion"] { --d-bg: #f7f3ed; --d-ink: #27231f; --d-muted: #8a8075; --d-accent: #c8a88b; --d-soft: #eee6dd; --d-dark: #28221e; }
+    .demo-page[data-kind="fashion"] .site-logo { font-family: var(--serif); font-size: 19px; font-weight: 500; letter-spacing: .09em; }
+    .demo-page[data-kind="fashion"] .fashion-hero { display: grid; grid-template-columns: .88fr 1.12fr; min-height: 480px; background: #eee6dc; }
+    .demo-page[data-kind="fashion"] .fashion-copy { display: flex; flex-direction: column; justify-content: center; padding: 65px clamp(25px, 6vw, 82px); }
+    .demo-page[data-kind="fashion"] .fashion-copy h1 { margin: 0; font-family: var(--serif); font-size: clamp(42px, 6vw, 77px); line-height: .98; font-weight: 500; letter-spacing: -.05em; }
+    .demo-page[data-kind="fashion"] .fashion-copy p { max-width: 300px; margin: 20px 0 0; color: #82776d; font-size: 11px; line-height: 1.8; }
+    .demo-page[data-kind="fashion"] .fashion-photo { min-height: 380px; overflow: hidden; }
+    .demo-page[data-kind="fashion"] .fashion-photo img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: center 28%; }
+    .demo-page[data-kind="fashion"][data-style="two"] { --d-bg: #171715; --d-ink: #f7f2e9; --d-muted: #b8b2a8; --d-accent: #d8f27e; --d-soft: #262823; --d-dark: #10110f; }
+    .demo-page[data-kind="fashion"][data-style="two"] .site-nav { border-color: rgba(255,255,255,.1); }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-hero { grid-template-columns: 1fr; min-height: 530px; position: relative; background: #1b1b18; }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-photo { position: absolute; inset: 0; opacity: .62; }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-photo img { min-height: 100%; object-position: center 25%; }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-copy { position: relative; z-index: 1; max-width: 580px; color: #fff; }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-copy p { color: #e3ded4; }
+    .demo-page[data-kind="fashion"][data-style="two"] .fashion-copy h1 { font-size: clamp(52px, 7vw, 86px); }
+    .demo-page[data-kind="fashion"][data-style="two"] .site-button { color: #171715; border-color: #d8f27e; background: #d8f27e; }
+
+    /* Restaurant demo */
+    .demo-page[data-kind="restaurant"] { --d-bg: #f5f2e9; --d-ink: #29352a; --d-muted: #7b8277; --d-accent: #bbcf9b; --d-soft: #e9ecdf; --d-dark: #263329; }
+    .demo-page[data-kind="restaurant"] .site-logo { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
+    .demo-page[data-kind="restaurant"] .restaurant-hero { position: relative; min-height: 510px; display: flex; align-items: end; padding: clamp(35px, 7vw, 86px); background: linear-gradient(90deg, rgba(15,25,16,.68), rgba(15,25,16,.08)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85') center/cover; color: #fff; }
+    .demo-page[data-kind="restaurant"] .restaurant-hero h1 { max-width: 620px; margin: 0; font-family: var(--serif); font-size: clamp(48px, 7vw, 82px); line-height: .98; font-weight: 500; letter-spacing: -.04em; }
+    .demo-page[data-kind="restaurant"] .restaurant-hero p { max-width: 390px; color: rgba(255,255,255,.78); font-size: 12px; line-height: 1.8; }
+    .demo-page[data-kind="restaurant"] .restaurant-hero .site-button { color: #263329; border-color: #e4ebd5; background: #e4ebd5; }
+    .demo-page[data-kind="restaurant"][data-style="two"] { --d-bg: #171916; --d-ink: #f5f1e8; --d-muted: #b5b7ae; --d-accent: #da8154; --d-soft: #252a24; --d-dark: #10120f; }
+    .demo-page[data-kind="restaurant"][data-style="two"] .site-nav { border-color: rgba(255,255,255,.12); }
+    .demo-page[data-kind="restaurant"][data-style="two"] .restaurant-hero { min-height: 560px; background-image: linear-gradient(90deg, rgba(9,12,10,.78), rgba(9,12,10,.24)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85'); }
+    .demo-page[data-kind="restaurant"][data-style="two"] .restaurant-hero h1 { font-family: var(--font); font-weight: 800; letter-spacing: -.07em; }
+    .demo-page[data-kind="restaurant"][data-style="two"] .restaurant-hero .site-button { color: #171916; border-color: #da8154; background: #da8154; }
+
+    /* Supermarket demo */
+    .demo-page[data-kind="market"] { --d-bg: #fbfcf7; --d-ink: #1b3223; --d-muted: #778379; --d-accent: #b5dc70; --d-soft: #eef4e6; --d-dark: #193321; }
+    .demo-page[data-kind="market"] .site-logo { font-size: 18px; letter-spacing: -.05em; }
+    .demo-page[data-kind="market"] .market-banner { padding: 10px 18px; color: #fff; background: #1b4a2b; text-align: center; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .demo-page[data-kind="market"] .market-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 430px; background: #eff5e7; }
+    .demo-page[data-kind="market"] .market-copy { padding: 50px clamp(25px, 6vw, 78px); }
+    .demo-page[data-kind="market"] .market-copy h1 { max-width: 470px; margin: 0; font-size: clamp(40px, 5.7vw, 68px); line-height: .98; letter-spacing: -.075em; }
+    .demo-page[data-kind="market"] .market-copy h1 em { color: #66933e; font-family: var(--serif); font-weight: 500; }
+    .demo-page[data-kind="market"] .market-photo { height: 100%; min-height: 430px; }
+    .demo-page[data-kind="market"] .market-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .demo-page[data-kind="market"] .market-categories { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 24px; }
+    .demo-page[data-kind="market"] .market-categories div { padding: 19px 10px; border-radius: 10px; background: var(--d-soft); text-align: center; font-size: 10px; font-weight: 700; }
+    .demo-page[data-kind="market"][data-style="two"] { --d-bg: #fffdf7; --d-ink: #20231c; --d-muted: #707467; --d-accent: #ffcf40; --d-soft: #f6efcf; --d-dark: #20251b; }
+    .demo-page[data-kind="market"][data-style="two"] .market-banner { color: #222; background: #ffcf40; }
+    .demo-page[data-kind="market"][data-style="two"] .market-hero { background: #fff1bf; }
+    .demo-page[data-kind="market"][data-style="two"] .market-copy h1 { font-weight: 800; text-transform: uppercase; letter-spacing: -.08em; }
+    .demo-page[data-kind="market"][data-style="two"] .market-copy h1 em { color: #df8122; font-style: normal; }
+    .demo-page[data-kind="market"][data-style="two"] .site-cta { color: #20231c; background: #ffcf40; }
+
+    /* Hardware demo */
+    .demo-page[data-kind="hardware"] { --d-bg: #f5f6f7; --d-ink: #202a33; --d-muted: #76818b; --d-accent: #d28a45; --d-soft: #e9edf0; --d-dark: #17212a; }
+    .demo-page[data-kind="hardware"] .site-logo { font-size: 17px; letter-spacing: -.04em; }
+    .demo-page[data-kind="hardware"] .site-logo span { color: #d28a45; }
+    .demo-page[data-kind="hardware"] .hardware-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; color: #fff; background: #1d2a34; }
+    .demo-page[data-kind="hardware"] .hardware-copy { display: flex; flex-direction: column; justify-content: center; padding: 50px clamp(25px, 6vw, 75px); }
+    .demo-page[data-kind="hardware"] .hardware-copy .site-kicker { color: #e7a15d; }
+    .demo-page[data-kind="hardware"] .hardware-copy h1 { margin: 0; font-size: clamp(39px, 5.5vw, 68px); line-height: .98; letter-spacing: -.07em; }
+    .demo-page[data-kind="hardware"] .hardware-copy p { max-width: 350px; color: #bec9d0; font-size: 11px; line-height: 1.8; }
+    .demo-page[data-kind="hardware"] .hardware-photo { min-height: 440px; }
+    .demo-page[data-kind="hardware"] .hardware-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .demo-page[data-kind="hardware"] .hardware-cats { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; margin-top: 26px; }
+    .demo-page[data-kind="hardware"] .hardware-cats div { padding: 22px 14px; border: 1px solid #dce2e6; background: #fff; }
+    .demo-page[data-kind="hardware"] .hardware-cats b { display: block; font-size: 11px; }
+    .demo-page[data-kind="hardware"] .hardware-cats small { display: block; margin-top: 6px; color: #7d8991; font-size: 9px; }
+    .demo-page[data-kind="hardware"][data-style="two"] { --d-bg: #fff; --d-ink: #f5f7fa; --d-muted: #c3d0dd; --d-accent: #73b8ff; --d-soft: #e9f3ff; --d-dark: #101f31; }
+    .demo-page[data-kind="hardware"][data-style="two"] .site-nav { color: #fff; background: #173c68; border-color: rgba(255,255,255,.15); }
+    .demo-page[data-kind="hardware"][data-style="two"] .site-nav-links { color: #d7e6f6; }
+    .demo-page[data-kind="hardware"][data-style="two"] .site-cta { color: #132d4c; background: #73b8ff; }
+    .demo-page[data-kind="hardware"][data-style="two"] .hardware-hero { background: #e8f3ff; color: #173c68; }
+    .demo-page[data-kind="hardware"][data-style="two"] .hardware-copy .site-kicker { color: #3178bd; }
+    .demo-page[data-kind="hardware"][data-style="two"] .hardware-copy p { color: #657d96; }
+    .demo-page[data-kind="hardware"][data-style="two"] .hardware-copy .site-button { color: #fff; background: #173c68; border-color: #173c68; }
+    .demo-page[data-kind="hardware"][data-style="two"] .hardware-cats div { border-color: #d7e8f8; background: #f3f8ff; color: #173c68; }
+
+    /* Pub demo */
+    .demo-page[data-kind="pub"] { --d-bg: #1d201d; --d-ink: #f6efe3; --d-muted: #b2aa9e; --d-accent: #d59a56; --d-soft: #2c302a; --d-dark: #101310; }
+    .demo-page[data-kind="pub"] .site-nav { border-color: rgba(255,255,255,.12); }
+    .demo-page[data-kind="pub"] .site-logo { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+    .demo-page[data-kind="pub"] .site-cta { color: #231d15; background: #d59a56; }
+    .demo-page[data-kind="pub"] .pub-hero { display: grid; grid-template-columns: 1.1fr .9fr; min-height: 475px; }
+    .demo-page[data-kind="pub"] .pub-copy { display: flex; flex-direction: column; justify-content: center; padding: 55px clamp(25px, 6vw, 78px); }
+    .demo-page[data-kind="pub"] .pub-copy .site-kicker { color: #d59a56; }
+    .demo-page[data-kind="pub"] .pub-copy h1 { margin: 0; font-family: var(--serif); font-size: clamp(42px, 6vw, 72px); line-height: .98; font-weight: 500; letter-spacing: -.04em; }
+    .demo-page[data-kind="pub"] .pub-copy p { max-width: 360px; color: #b7b0a4; font-size: 11px; line-height: 1.8; }
+    .demo-page[data-kind="pub"] .pub-photo { min-height: 475px; }
+    .demo-page[data-kind="pub"] .pub-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .demo-page[data-kind="pub"] .pub-feature { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .demo-page[data-kind="pub"] .pub-feature div { padding: 20px; border: 1px solid rgba(255,255,255,.13); }
+    .demo-page[data-kind="pub"] .pub-feature b { display: block; color: #dba25f; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .demo-page[data-kind="pub"] .pub-feature small { display: block; margin-top: 5px; color: #b3ab9f; font-size: 9px; }
+    .demo-page[data-kind="pub"][data-style="two"] { --d-bg: #f4f0e6; --d-ink: #222c29; --d-muted: #738078; --d-accent: #a6ba70; --d-soft: #e7eadf; --d-dark: #1c2924; }
+    .demo-page[data-kind="pub"][data-style="two"] .site-nav { border-color: rgba(30,45,36,.13); }
+    .demo-page[data-kind="pub"][data-style="two"] .site-cta { color: #fff; background: #263e36; }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-hero { grid-template-columns: 1fr; position: relative; min-height: 520px; background: linear-gradient(90deg, rgba(16,31,26,.86), rgba(16,31,26,.12)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-photo { display: none; }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-copy { position: relative; max-width: 700px; color: #fff; }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-copy p { color: rgba(255,255,255,.78); }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-copy .site-kicker { color: #d2e59a; }
+    .demo-page[data-kind="pub"][data-style="two"] .pub-copy .site-button { color: #1c2924; background: #d2e59a; border-color: #d2e59a; }
+
+    /* School demo */
+    .demo-page[data-kind="school"] { --d-bg: #f8f8f4; --d-ink: #20334b; --d-muted: #778494; --d-accent: #d9bd78; --d-soft: #edf1f5; --d-dark: #192b40; }
+    .demo-page[data-kind="school"] .site-logo { font-size: 14px; letter-spacing: .07em; }
+    .demo-page[data-kind="school"] .school-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; background: #e9edf2; }
+    .demo-page[data-kind="school"] .school-copy { display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(25px, 6vw, 74px); }
+    .demo-page[data-kind="school"] .school-copy h1 { margin: 0; font-family: var(--serif); font-size: clamp(39px, 5.6vw, 68px); line-height: 1.02; font-weight: 500; letter-spacing: -.05em; }
+    .demo-page[data-kind="school"] .school-copy p { max-width: 360px; color: #738094; font-size: 11px; line-height: 1.8; }
+    .demo-page[data-kind="school"] .school-photo { min-height: 440px; }
+    .demo-page[data-kind="school"] .school-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .demo-page[data-kind="school"] .school-values { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+    .demo-page[data-kind="school"] .school-values div { padding: 20px; background: var(--d-soft); }
+    .demo-page[data-kind="school"] .school-values b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .demo-page[data-kind="school"] .school-values small { display: block; margin-top: 5px; color: var(--d-muted); font-size: 9px; }
+    .demo-page[data-kind="school"][data-style="two"] { --d-bg: #f7fbfa; --d-ink: #163c3c; --d-muted: #718885; --d-accent: #b7e7d8; --d-soft: #e4f3ef; --d-dark: #113331; }
+    .demo-page[data-kind="school"][data-style="two"] .site-nav { border-color: rgba(20,60,58,.12); }
+    .demo-page[data-kind="school"][data-style="two"] .site-cta { color: #103432; background: #b7e7d8; }
+    .demo-page[data-kind="school"][data-style="two"] .school-hero { grid-template-columns: 1fr; position: relative; min-height: 510px; background: linear-gradient(90deg, rgba(10,43,42,.84), rgba(10,43,42,.1)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    .demo-page[data-kind="school"][data-style="two"] .school-photo { display: none; }
+    .demo-page[data-kind="school"][data-style="two"] .school-copy { max-width: 660px; color: #fff; }
+    .demo-page[data-kind="school"][data-style="two"] .school-copy p { color: rgba(255,255,255,.8); }
+    .demo-page[data-kind="school"][data-style="two"] .school-copy .site-kicker { color: #b7e7d8; }
+    .demo-page[data-kind="school"][data-style="two"] .school-copy .site-button { color: #103432; border-color: #b7e7d8; background: #b7e7d8; }
+
+    .demo-bottom-cta { padding: 38px clamp(20px, 6vw, 80px); color: var(--d-ink); background: var(--d-soft); }
+    .demo-bottom-cta h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 34px); line-height: 1.05; letter-spacing: -.05em; }
+    .demo-bottom-cta p { max-width: 500px; margin: 0; color: var(--d-muted); font-size: 11px; line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .hero { gap: 35px; grid-template-columns: 1fr .8fr; }
+      .hero-visual { min-height: 380px; }
+      .browser-card { height: 300px; }
+      .project-grid { grid-template-columns: repeat(2,1fr); }
+      .approach-grid { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .topbar-inner { height: 64px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 11px 14px; font-size: 10px; }
+      .hero { padding: 58px 0 45px; display: block; }
+      .hero h1 { font-size: clamp(45px, 13vw, 65px); }
+      .hero-copy { font-size: 13px; }
+      .hero-visual { margin-top: 42px; min-height: 340px; padding: 15px; }
+      .browser-card { height: 275px; }
+      .browser-body { padding: 15px; }
+      .browser-copy strong { font-size: 23px; }
+      .proof-strip { flex-wrap: wrap; justify-content: flex-start; gap: 15px 25px; font-size: 8px; }
+      .work-section { padding: 68px 0; }
+      .section-top { display: block; }
+      .section-top p { margin-top: 17px; }
+      .project-grid { grid-template-columns: 1fr; gap: 17px; }
+      .project-art { height: 230px; }
+      .project-info p { min-height: auto; }
+      .approach { padding: 60px 0; }
+      .approach-grid { grid-template-columns: 1fr; gap: 30px; }
+      .process-section { padding: 65px 0; }
+      .process-grid { grid-template-columns: 1fr; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+      .preview-modal { padding: 0; }
+      .preview-shell { width: 100%; height: 100dvh; border-radius: 0; }
+      .preview-toolbar { min-height: 62px; gap: 9px; padding: 8px 10px; }
+      .preview-title { min-width: 0; }
+      .preview-title small { display: none; }
+      .preview-controls { gap: 4px; }
+      .style-toggle { padding: 8px 9px; font-size: 8px; }
+      .close-preview { flex-basis: 32px; width: 32px; height: 32px; }
+      .demo-page .site-nav { min-height: 60px; padding: 0 15px; }
+      .demo-page .site-nav-links { display: none; }
+      .demo-page .site-logo { font-size: 13px !important; }
+      .demo-page .site-cta { padding: 10px 11px; font-size: 8px; }
+      .demo-page .fashion-hero, .demo-page .market-hero, .demo-page .hardware-hero, .demo-page .school-hero, .demo-page .pub-hero { grid-template-columns: 1fr !important; }
+      .demo-page[data-kind="fashion"] .fashion-photo { min-height: 280px; }
+      .demo-page[data-kind="fashion"] .fashion-photo img { min-height: 280px; max-height: 360px; }
+      .demo-page[data-kind="fashion"][data-style="two"] .fashion-hero { min-height: 480px; }
+      .demo-page[data-kind="fashion"][data-style="two"] .fashion-photo { position: absolute; min-height: 100%; }
+      .demo-page[data-kind="market"] .market-photo, .demo-page[data-kind="hardware"] .hardware-photo, .demo-page[data-kind="school"] .school-photo { min-height: 250px; max-height: 300px; }
+      .demo-page[data-kind="market"] .market-photo img, .demo-page[data-kind="hardware"] .hardware-photo img, .demo-page[data-kind="school"] .school-photo img { min-height: 250px; }
+      .demo-page[data-kind="restaurant"] .restaurant-hero { min-height: 440px; }
+      .demo-page[data-kind="pub"] .pub-photo { min-height: 260px; }
+      .demo-page[data-kind="pub"][data-style="two"] .pub-hero { min-height: 440px; }
+      .demo-page .mini-cards { grid-template-columns: 1fr 1fr; }
+      .demo-page .mini-card:last-child { display: none; }
+      .demo-page .market-categories { grid-template-columns: repeat(2,1fr) !important; }
+      .demo-page .hardware-cats, .demo-page .school-values, .demo-page .pub-feature { grid-template-columns: 1fr !important; }
+      .demo-page .site-section { padding: 42px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="GOMO Web Studio home"><span class="brand-mark">G.</span><span>GOMO WEB STUDIO</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Selected work</a><a href="#services">What I do</a><a href="#process">Process</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's talk <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow">Independent web design studio</span>
+        <h1>Good businesses deserve <span>great websites.</span></h1>
+        <p class="hero-copy">I design clean, modern websites that help businesses look professional, explain what they offer and make it easier for customers to take the next step.</p>
+        <div class="hero-actions">
+          <a class="button-dark" href="#work">Explore the demos <span class="arrow">↘</span></a>
+          <a class="button-light" href="#contact">Discuss a website</a>
+        </div>
+        <div class="hero-note"><span class="note-dots"><i></i><i></i><i></i></span> Six business concepts. Two visual directions each.</div>
+      </div>
+      <div class="hero-visual" aria-label="Website design preview illustration">
+        <div class="visual-glow"></div>
+        <div class="browser-card">
+          <div class="browser-top"><i></i><i></i><i></i><div class="browser-address"></div></div>
+          <div class="browser-body">
+            <div class="browser-copy"><small class="tiny-label">NEW SEASON / 2026</small><strong>Designed to make an entrance.</strong><span></span><span></span><span></span><div class="browser-pill"></div></div>
+            <div class="browser-photo"></div>
+          </div>
+        </div>
+        <div class="float-chip"><strong>Thoughtful design.</strong><small>Responsive on every screen</small></div>
+        <div class="float-number">06</div>
+      </div>
+    </section>
+
+    <div class="wrap proof-strip" aria-label="Portfolio highlights">
+      <span><b>06</b> business concepts</span><span><b>12</b> visual directions</span><span><b>01</b> simple point of contact</span><span>Designed for real customers</span>
+    </div>
+
+    <section class="wrap work-section" id="work">
+      <div class="section-top">
+        <div class="section-title"><span class="eyebrow">The portfolio</span><h2>Different industries. <span>Different personalities.</span></h2></div>
+        <p>Explore each concept and switch between two design directions. These are sample websites created to demonstrate layout, visual style and possible features.</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter portfolio projects">
+        <button class="filter-btn active" data-filter="all" type="button">All concepts <span>06</span></button>
+        <button class="filter-btn" data-filter="retail" type="button">Retail</button>
+        <button class="filter-btn" data-filter="hospitality" type="button">Hospitality</button>
+        <button class="filter-btn" data-filter="education" type="button">Education</button>
+        <button class="filter-btn" data-filter="lifestyle" type="button">Lifestyle</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-category="retail lifestyle">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">01 / Fashion</span><span class="art-wordmark">ÉLAN ATELIER</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Fashion house</span><span>Retail / Lifestyle</span></div><h3>Élan Atelier</h3><p>A refined online home for a women's fashion label, new collections and product discovery.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="fashion" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card" data-category="hospitality">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">02 / Dining</span><span class="art-wordmark">OLIVE & EMBER</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Restaurant</span><span>Hospitality</span></div><h3>Olive & Ember</h3><p>A warm restaurant website with menu highlights, atmosphere and a clear reservation prompt.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="restaurant" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card" data-category="retail">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">03 / Everyday</span><span class="art-wordmark">MARKET LANE</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Supermarket</span><span>Retail</span></div><h3>Market Lane</h3><p>A friendly digital storefront for specials, departments, store information and promotions.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="market" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card" data-category="retail">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">04 / Trade</span><span class="art-wordmark">BUILD RIGHT</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Hardware store</span><span>Retail</span></div><h3>BuildRight Supply</h3><p>A practical, confident layout for tools, building supplies, product categories and enquiries.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="hardware" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card" data-category="hospitality">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">05 / Nightlife</span><span class="art-wordmark">THE COPPER ROOM</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Pub & lounge</span><span>Hospitality</span></div><h3>The Copper Room</h3><p>A character-led venue website for events, atmosphere, opening details and bookings.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="pub" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card" data-category="education">
+          <div class="project-art" style="--project-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85')"><span class="art-label">06 / Learning</span><span class="art-wordmark">NORTHVIEW</span><span class="art-stamp">STYLE<br>01—02</span></div>
+          <div class="project-info"><div class="project-meta"><span>Private school</span><span>Education</span></div><h3>Northview Academy</h3><p>A welcoming school website for prospective families, school values and admissions enquiries.</p><div class="card-bottom"><span class="style-count">2 style directions</span><button class="view-link" data-demo="school" type="button">View demo <span>↗</span></button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach" id="services">
+      <div class="wrap approach-grid">
+        <div><span class="eyebrow">What I can build</span><h2>More than a nice-looking <span>homepage.</span></h2><p class="approach-intro">A website should make it easy for customers to understand your business, trust what they see and contact you. The exact features depend on what your business needs.</p></div>
+        <div class="service-list">
+          <div class="service-row"><span class="service-num">01</span><div><strong>Business websites</strong><small>Services, about pages, contact details and clear calls to action.</small></div><span class="service-arrow">↗</span></div>
+          <div class="service-row"><span class="service-num">02</span><div><strong>Product & catalogue layouts</strong><small>Showcase products, collections, categories and promotions.</small></div><span class="service-arrow">↗</span></div>
+          <div class="service-row"><span class="service-num">03</span><div><strong>Mobile-friendly design</strong><small>Layouts that adapt to phones, tablets and desktop screens.</small></div><span class="service-arrow">↗</span></div>
+          <div class="service-row"><span class="service-num">04</span><div><strong>Contact & enquiry features</strong><small>WhatsApp links, enquiry prompts, maps and useful business information.</small></div><span class="service-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap process-section" id="process">
+      <span class="eyebrow">A straightforward process</span>
+      <div class="section-top" style="margin-top:14px;margin-bottom:0"><div class="section-title"><h2>From first conversation to <span>launch.</span></h2></div><p>Clear steps, practical decisions and a website shaped around the business — not a one-size-fits-all template.</p></div>
+      <div class="process-grid">
+        <article class="process-card"><span class="num">01</span><h3>Understand the business</h3><p>We discuss your services, customers, goals, preferred style and the information the website needs to communicate.</p></article>
+        <article class="process-card"><span class="num">02</span><h3>Design and build</h3><p>I prepare the layout, add your content and visuals, then refine the experience for mobile and desktop.</p></article>
+        <article class="process-card"><span class="num">03</span><h3>Review and launch</h3><p>You review the website, request agreed changes and approve it before it goes live on your domain.</p></article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact">
+      <div class="wrap contact-inner">
+        <div><span class="eyebrow">Have a project in mind?</span><h2>Let's make your business look <span>the part.</span></h2></div>
+        <a class="button-light" id="contactEmailLink" href="mailto:hello@yourdomain.co.za?subject=Website%20project%20enquiry">Start a conversation <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> GOMO WEB STUDIO. Portfolio concepts for demonstration.</span><span>Thoughtful websites for ambitious local businesses.</span></div></footer>
+
+  <!-- Demo preview window. All demo websites are included in this one HTML file. -->
+  <div class="preview-modal" id="previewModal" aria-hidden="true">
+    <section class="preview-shell" role="dialog" aria-modal="true" aria-labelledby="previewName">
+      <header class="preview-toolbar">
+        <div class="preview-title"><strong id="previewName">Website concept</strong><small id="previewDescription">Interactive demo preview</small></div>
+        <div class="preview-controls" role="group" aria-label="Choose demo style">
+          <button type="button" class="style-toggle active" data-style="one">Style 01</button>
+          <button type="button" class="style-toggle" data-style="two">Style 02</button>
+        </div>
+        <button type="button" class="close-preview" id="closePreview" aria-label="Close preview">×</button>
+      </header>
+      <div class="preview-hint">Demo concept · Sample business names and content · Enquiry and booking actions are illustrative</div>
+      <div class="preview-content" id="previewContent"></div>
+    </section>
+  </div>
+
+  <script>
+    // EDIT THESE DETAILS before publishing your portfolio.
+    const STUDIO_NAME = 'GOMO WEB STUDIO';
+    const CONTACT_EMAIL = 'hello@yourdomain.co.za'; // Replace with your real business email.
+
+    const demos = {
+      fashion: {
+        name: 'Élan Atelier', description: 'Women’s fashion house · Editorial / Contemporary', styles: ['Editorial', 'Contemporary'], kind: 'fashion',
+        html: () => `
+          <div class="demo-page" data-kind="fashion" data-style="one">
+            <header class="site-nav"><a class="site-logo" href="#demo-top">ÉLAN ATELIER</a><nav class="site-nav-links"><a href="#collection">Collection</a><a href="#story">Our story</a><a href="#contact-demo">Contact</a></nav><button class="site-cta" onclick="demoNotice('Collection preview')">Shop the edit ↗</button></header>
+            <section class="fashion-hero" id="demo-top"><div class="fashion-copy"><span class="site-kicker">The new season / 2026</span><h1>Wear your own kind of beautiful.</h1><p>Considered pieces, confident silhouettes and everyday essentials for women who dress for themselves.</p><a class="site-button" href="#collection">Explore collection ↗</a></div><div class="fashion-photo"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85" alt="Fashion editorial model"></div></section>
+            <section class="site-section" id="collection"><span class="site-kicker">A considered wardrobe</span><h2 class="site-heading">The pieces you'll reach for.</h2><p class="site-copy">A sample collection layout for showcasing featured products, new arrivals and seasonal edits.</p><div class="mini-cards"><article class="mini-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Fashion collection"><div><strong>The everyday edit</strong><small>Effortless essentials</small></div></article><article class="mini-card"><img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80" alt="Fashion outfit"><div><strong>Occasion wear</strong><small>Made for the moments</small></div></article><article class="mini-card"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" alt="Clothing on rack"><div><strong>New arrivals</strong><small>Discover the latest</small></div></article></div></section>
+            <section class="demo-bottom-cta" id="story"><h2>Style that feels like you.</h2><p>Use this area for your brand story, store location, sizing information or a link to your social shop.</p><a class="site-button" href="#contact-demo">Get in touch ↗</a></section>
+            <footer class="site-footer" id="contact-demo"><span>ÉLAN ATELIER · SAMPLE WEBSITE</span><span>Instagram &nbsp; · &nbsp; Contact &nbsp; · &nbsp; Store information</span></footer>
+          </div>`,
+        stylesNames: ['Editorial', 'Contemporary']
+      },
+      restaurant: {
+        name: 'Olive & Ember', description: 'Restaurant · Organic / Midnight', styles: ['Organic', 'Midnight'], kind: 'restaurant',
+        html: () => `
+          <div class="demo-page" data-kind="restaurant" data-style="one">
+            <header class="site-nav"><a class="site-logo" href="#demo-top">olive & ember</a><nav class="site-nav-links"><a href="#menu">Our menu</a><a href="#about">Our story</a><a href="#visit">Find us</a></nav><button class="site-cta" onclick="demoNotice('Table enquiry')">Book a table ↗</button></header>
+            <section class="restaurant-hero" id="demo-top"><div><span class="site-kicker" style="color:#d9e5c6">Good food. Good company.</span><h1>Gather around something delicious.</h1><p>Seasonal plates, honest ingredients and a welcoming space made for long lunches and memorable evenings.</p><a class="site-button" href="#menu">Discover our menu ↗</a></div></section>
+            <section class="site-section" id="menu"><span class="site-kicker">A taste of the menu</span><h2 class="site-heading">Fresh from our kitchen.</h2><p class="site-copy">Feature signature dishes, seasonal specials, menus and dietary information here.</p><div class="mini-cards"><article class="mini-card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Fresh plated food"><div><strong>Seasonal plates</strong><small>Fresh ingredients, thoughtfully prepared</small></div></article><article class="mini-card"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=80" alt="Restaurant dish"><div><strong>Chef's favourites</strong><small>Our most-loved dishes</small></div></article><article class="mini-card"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="Fresh ingredients"><div><strong>Made with care</strong><small>Good food starts with good produce</small></div></article></div></section>
+            <section class="demo-bottom-cta" id="about"><h2>Your table is waiting.</h2><p>Show opening times, location, parking details and a direct reservation or WhatsApp link.</p><a class="site-button" href="#visit">Plan your visit ↗</a></section>
+            <footer class="site-footer" id="visit"><span>OLIVE & EMBER · SAMPLE WEBSITE</span><span>Opening hours &nbsp; · &nbsp; Location &nbsp; · &nbsp; Reservations</span></footer>
+          </div>`,
+        stylesNames: ['Organic', 'Midnight']
+      },
+      market: {
+        name: 'Market Lane', description: 'Supermarket · Fresh / Bold', styles: ['Fresh Market', 'Bold Promo'], kind: 'market',
+        html: () => `
+          <div class="demo-page" data-kind="market" data-style="one">
+            <div class="market-banner">GOOD VALUE. FRESH FINDS. EVERY DAY.</div>
+            <header class="site-nav"><a class="site-logo" href="#demo-top">MARKET LANE</a><nav class="site-nav-links"><a href="#departments">Departments</a><a href="#specials">Weekly specials</a><a href="#store">Store details</a></nav><button class="site-cta" onclick="demoNotice('Specials and offers')">View specials ↗</button></header>
+            <section class="market-hero" id="demo-top"><div class="market-copy"><span class="site-kicker">Your neighbourhood market</span><h1>Fresh choices. <em>Every day.</em></h1><p class="site-copy">A bright, easy-to-use website concept for sharing products, weekly deals, store information and the latest promotions.</p><a class="site-button filled" href="#specials">See this week's specials ↗</a></div><div class="market-photo"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1300&q=85" alt="Fresh fruit and vegetables"></div></section>
+            <section class="site-section" id="departments"><span class="site-kicker">Shop by department</span><h2 class="site-heading">A little bit of everything.</h2><div class="market-categories"><div>Fresh produce</div><div>Bakery</div><div>Butchery</div><div>Household</div></div></section>
+            <section class="demo-bottom-cta" id="specials"><h2>Make every rand go further.</h2><p>Highlight weekly specials, loyalty offers, trading hours, directions and contact details.</p><a class="site-button" href="#store">See store information ↗</a></section>
+            <footer class="site-footer" id="store"><span>MARKET LANE · SAMPLE WEBSITE</span><span>Trading hours &nbsp; · &nbsp; Directions &nbsp; · &nbsp; Contact</span></footer>
+          </div>`,
+        stylesNames: ['Fresh Market', 'Bold Promo']
+      },
+      hardware: {
+        name: 'BuildRight Supply', description: 'Hardware store · Industrial / Clean & modern', styles: ['Industrial', 'Clean & modern'], kind: 'hardware',
+        html: () => `
+          <div class="demo-page" data-kind="hardware" data-style="one">
+            <header class="site-nav"><a class="site-logo" href="#demo-top">BUILD<span>RIGHT</span> SUPPLY</a><nav class="site-nav-links"><a href="#products">Products</a><a href="#services">Services</a><a href="#contact-demo">Contact</a></nav><button class="site-cta" onclick="demoNotice('Product enquiry')">Request a quote ↗</button></header>
+            <section class="hardware-hero" id="demo-top"><div class="hardware-copy"><span class="site-kicker">Built for the job</span><h1>Get the right tools for every project.</h1><p>From essential hardware to building supplies, find what you need and get your next project moving.</p><a class="site-button" href="#products">Explore products ↗</a></div><div class="hardware-photo"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1300&q=85" alt="Tools and workshop equipment"></div></section>
+            <section class="site-section" id="products"><span class="site-kicker">Product departments</span><h2 class="site-heading">Everything starts with the right supplies.</h2><div class="hardware-cats"><div><b>Tools & equipment</b><small>Hand tools, power tools and accessories</small></div><div><b>Building materials</b><small>Materials for your next project</small></div><div><b>Paint & finishes</b><small>Make the final detail count</small></div></div></section>
+            <section class="demo-bottom-cta" id="services"><h2>Need help finding the right product?</h2><p>Show product categories, services, delivery options, trade accounts and a quick enquiry route.</p><a class="site-button" href="#contact-demo">Contact the team ↗</a></section>
+            <footer class="site-footer" id="contact-demo"><span>BUILDRIGHT SUPPLY · SAMPLE WEBSITE</span><span>Store location &nbsp; · &nbsp; Trading hours &nbsp; · &nbsp; Enquiries</span></footer>
+          </div>`,
+        stylesNames: ['Industrial', 'Clean & modern']
+      },
+      pub: {
+        name: 'The Copper Room', description: 'Pub & lounge · Heritage / Modern social', styles: ['Heritage', 'Modern social'], kind: 'pub',
+        html: () => `
+          <div class="demo-page" data-kind="pub" data-style="one">
+            <header class="site-nav"><a class="site-logo" href="#demo-top">THE COPPER ROOM</a><nav class="site-nav-links"><a href="#experience">The experience</a><a href="#whatson">What's on</a><a href="#visit">Visit us</a></nav><button class="site-cta" onclick="demoNotice('Booking enquiry')">Make a booking ↗</button></header>
+            <section class="pub-hero" id="demo-top"><div class="pub-copy"><span class="site-kicker">Good times live here</span><h1>Your new favourite place to unwind.</h1><p>Great music, good company and a welcoming atmosphere. Join us for after-work drinks, weekend sessions and special events.</p><a class="site-button" href="#whatson">See what's on ↗</a></div><div class="pub-photo"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=85" alt="Warm bar interior"></div></section>
+            <section class="site-section" id="experience"><span class="site-kicker">Make a night of it</span><h2 class="site-heading">A place for good company.</h2><div class="pub-feature" style="margin-top:25px"><div><b>01</b><small>Live music & events</small></div><div><b>02</b><small>Food, drinks & specials</small></div><div><b>03</b><small>Private functions</small></div></div></section>
+            <section class="demo-bottom-cta" id="whatson"><h2>There's always something happening.</h2><p>Promote upcoming events, weekly specials, live entertainment, opening times and table enquiries.</p><a class="site-button" href="#visit">Plan your visit ↗</a></section>
+            <footer class="site-footer" id="visit"><span>THE COPPER ROOM · SAMPLE WEBSITE</span><span>Events &nbsp; · &nbsp; Opening times &nbsp; · &nbsp; Bookings</span></footer>
+          </div>`,
+        stylesNames: ['Heritage', 'Modern social']
+      },
+      school: {
+        name: 'Northview Academy', description: 'School · Classic / Modern learning', styles: ['Classic', 'Modern learning'], kind: 'school',
+        html: () => `
+          <div class="demo-page" data-kind="school" data-style="one">
+            <header class="site-nav"><a class="site-logo" href="#demo-top">NORTHVIEW ACADEMY</a><nav class="site-nav-links"><a href="#about">Our school</a><a href="#learning">Learning</a><a href="#admissions">Admissions</a></nav><button class="site-cta" onclick="demoNotice('Admissions enquiry')">Enquire now ↗</button></header>
+            <section class="school-hero" id="demo-top"><div class="school-copy"><span class="site-kicker">Curious minds. Confident futures.</span><h1>Where potential becomes possibility.</h1><p>A welcoming digital home for a school to share its values, learning approach, activities and information for prospective families.</p><a class="site-button filled" href="#admissions">Explore admissions ↗</a></div><div class="school-photo"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1300&q=85" alt="Students learning in a classroom"></div></section>
+            <section class="site-section" id="about"><span class="site-kicker">The Northview difference</span><h2 class="site-heading">A community built to help learners grow.</h2><div class="school-values" style="margin-top:25px"><div><b>Learn</b><small>Curiosity in every classroom</small></div><div><b>Belong</b><small>A supportive school community</small></div><div><b>Thrive</b><small>Opportunity beyond the classroom</small></div></div></section>
+            <section class="demo-bottom-cta" id="learning"><h2>Help your child take the next step.</h2><p>Include curriculum information, school activities, calendar dates, application steps and admissions contact details.</p><a class="site-button" href="#admissions">Admissions information ↗</a></section>
+            <footer class="site-footer" id="admissions"><span>NORTHVIEW ACADEMY · SAMPLE WEBSITE</span><span>Admissions &nbsp; · &nbsp; School calendar &nbsp; · &nbsp; Contact</span></footer>
+          </div>`,
+        stylesNames: ['Classic', 'Modern learning']
+      }
+    };
+
+    const modal = document.getElementById('previewModal');
+    const previewContent = document.getElementById('previewContent');
+    const previewName = document.getElementById('previewName');
+    const previewDescription = document.getElementById('previewDescription');
+    const styleButtons = [...document.querySelectorAll('.style-toggle')];
+    let activeDemo = null;
+    let activeStyle = 'one';
+    let previousFocus = null;
+
+    function openDemo(key) {
+      const demo = demos[key];
+      if (!demo) return;
+      activeDemo = key;
+      activeStyle = 'one';
+      previousFocus = document.activeElement;
+      previewName.textContent = demo.name;
+      previewDescription.textContent = demo.description;
+      previewContent.innerHTML = demo.html();
+      updateDemoStyle();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      document.getElementById('closePreview').focus();
+    }
+
+    function updateDemoStyle() {
+      if (!activeDemo) return;
+      const page = previewContent.querySelector('.demo-page');
+      if (page) page.dataset.style = activeStyle;
+      const demo = demos[activeDemo];
+      styleButtons.forEach((button, index) => {
+        const isActive = button.dataset.style === activeStyle;
+        button.classList.toggle('active', isActive);
+        button.textContent = index === 0 ? `Style 01 · ${demo.stylesNames[0]}` : `Style 02 · ${demo.stylesNames[1]}`;
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      previewContent.scrollTop = 0;
+    }
+
+    function closeDemo() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      previewContent.innerHTML = '';
+      activeDemo = null;
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    }
+
+    function demoNotice(message) {
+      // Demonstration-only action. Replace with a real contact or booking link when adapting a demo.
+      const note = document.createElement('div');
+      note.textContent = `${message} — connect this button to the business's real contact details.`;
+      note.style.cssText = 'position:sticky;bottom:12px;margin:12px auto;width:max-content;max-width:calc(100% - 24px);padding:12px 16px;border-radius:30px;color:#fff;background:#202820;box-shadow:0 8px 28px #0003;font:600 10px DM Sans,sans-serif;text-align:center;z-index:5';
+      previewContent.appendChild(note);
+      setTimeout(() => note.remove(), 2600);
+    }
+
+    document.querySelectorAll('[data-demo]').forEach(button => button.addEventListener('click', () => openDemo(button.dataset.demo)));
+    styleButtons.forEach(button => button.addEventListener('click', () => { activeStyle = button.dataset.style; updateDemoStyle(); }));
+    document.getElementById('closePreview').addEventListener('click', closeDemo);
+    modal.addEventListener('click', event => { if (event.target === modal) closeDemo(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeDemo(); });
+
+    document.querySelectorAll('[data-filter]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(item => item.classList.toggle('active', item === button));
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          const categories = card.dataset.category.split(' ');
+          card.hidden = filter !== 'all' && !categories.includes(filter);
+        });
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactEmailLink').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Website project enquiry')}`;
+    document.querySelector('.brand').setAttribute('aria-label', `${STUDIO_NAME} home`);
+  </script>
+</body>
+</html>
